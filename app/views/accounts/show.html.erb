@@ -1,0 +1,43 @@
+<% content_for :title, "Account — vila" %>
+<div class="narrow" style="margin: 24px auto">
+  <h1>Account</h1>
+  <% if current_user.restricted? %>
+    <div class="card" style="border-color: var(--amber)">
+      <h2>Your account is paused</h2>
+      <% if current_user.ban_reason == "minor_disclosure" %>
+        <p>Chat and swiping are off while a person reviews a message that suggested you may be under 18. If that's a mistake, write to <%= mail_to Legal::OPERATOR[:email] %> from this email address.</p>
+      <% else %>
+        <p>Chat and swiping are off while a person reviews your account. If you think that's a mistake, write to <%= mail_to Legal::OPERATOR[:email] %> from this email address.</p>
+      <% end %>
+    </div>
+  <% end %>
+  <div class="card stack">
+    <div class="spread">
+      <div>
+        <strong><%= current_user.email %></strong>
+        <div class="hint">Plan: <%= @plan.name %><% if @subscription&.ends_at %> until <%= l(@subscription.ends_at.to_date, format: :long) %><% end %> · <%= @sent_today %>/<%= @plan.daily_message_limit %> messages today</div>
+      </div>
+      <% unless current_user.plus? %><%= link_to "Plus", plus_path, class: "btn btn-small" %><% end %>
+    </div>
+    <%= form_with url: account_path, method: :patch, data: { turbo: false } do |f| %>
+      <div class="field">
+        <%= f.label :nickname, "Nickname (what the cast calls you)" %>
+        <%= f.text_field :nickname, value: current_user.nickname, maxlength: User::NICKNAME_MAX %>
+      </div>
+      <%= f.submit "Save", class: "btn" %>
+    <% end %>
+    <p class="hint" style="margin:0">Your vibe: <%= current_user.vibe_tags.join(", ").presence || "not set" %> · <%= link_to "retake the quiz", onboarding_path %></p>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h2>Delete account</h2>
+    <p class="hint">Deletes your chats, matches, votes and everything else. There is no undo.</p>
+    <%= form_with url: account_path, method: :delete, data: { turbo_confirm: "Delete your account and all chats?" } do |f| %>
+      <div class="field">
+        <%= f.label :confirm, "Type DELETE to confirm" %>
+        <%= f.text_field :confirm, autocomplete: "off" %>
+      </div>
+      <%= f.submit "Delete my account", class: "btn btn-danger" %>
+    <% end %>
+  </div>
+</div>

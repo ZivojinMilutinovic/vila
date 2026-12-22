@@ -1,0 +1,21 @@
+<div class="spread">
+  <h1>Users</h1>
+  <%= form_with url: admin_users_path, method: :get, class: "row", data: { turbo: false } do |f| %>
+    <%= f.text_field :q, value: @q, placeholder: "email or nickname" %>
+    <%= f.submit "Search", class: "btn btn-small" %>
+  <% end %>
+</div>
+<table class="table">
+  <tr><th>Email</th><th>Nickname</th><th>Status</th><th>Plan</th><th>Joined</th><th>Last active</th></tr>
+  <% @users.each do |u| %>
+    <tr>
+      <td><%= link_to u.email, admin_user_path(u) %><%= " (admin)" if u.admin? %></td>
+      <td><%= u.nickname %></td>
+      <td><%= u.status %></td>
+      <td><%= u.plan.name %></td>
+      <td class="hint"><%= l(u.created_at, format: :short) %></td>
+      <td class="hint"><%= u.last_active_at ? l(u.last_active_at, format: :short) : "—" %></td>
+    </tr>
+  <% end %>
+</table>
+<%== @pagy.series_nav if @pagy.pages > 1 %>

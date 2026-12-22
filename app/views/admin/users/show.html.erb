@@ -1,0 +1,55 @@
+<h1><%= @user.email %> <span class="tag"><%= @user.status %></span> <span class="tag plus"><%= @user.plan.name %></span></h1>
+<p class="hint">Nickname: <%= @user.nickname || "—" %> · joined <%= l(@user.created_at, format: :short) %> · source <%= @user.source %> · signup IP <%= @user.signup_ip %> · vibe: <%= @user.vibe_tags.join(", ").presence || "—" %> · reputation <%= @user.reputation %> · 18+ <%= @user.age_confirmed? ? "✓" : "✗" %> · terms v<%= @user.terms_version || "—" %></p>
+
+<div class="card compact" style="margin-bottom:16px">
+  <h3>Plan</h3>
+  <p class="hint"><% if @subscription %><%= @subscription.plan.name %> via <%= @subscription.source %><%= @subscription.ends_at ? " until #{l(@subscription.ends_at, format: :short)}" : " (no end)" %><% else %>Free (no subscription)<% end %></p>
+  <%= form_with url: grant_plan_admin_user_path(@user), method: :post, class: "row", data: { turbo: false } do |f| %>
+    <%= f.select :plan_id, @plans.map { |p| [ p.name, p.id ] }, {}, style: "width:140px" %>
+    <%= f.number_field :days, value: 30, min: 1, style: "width:90px" %>
+    <%= f.submit "Grant plan", class: "btn btn-small btn-primary" %>
+  <% end %>
+</div>
+
+<div class="actions" style="margin-bottom:18px">
+  <% if @user.restricted? %>
+    <%= button_to "Lift restriction", unrestrict_admin_user_path(@user), class: "btn btn-small btn-primary", form_class: "inline" %>
+  <% elsif @user.active? %>
+    <%= button_to "Restrict (pause chat)", restrict_admin_user_path(@user), class: "btn btn-small", form_class: "inline", data: { turbo_confirm: "Pause chat and swiping for this user?" } %>
+  <% end %>
+  <% if @user.banned? %>
+    <%= button_to "Unban", unban_admin_user_path(@user), class: "btn btn-small", form_class: "inline" %>
+  <% elsif !@user.admin? %>
+    <%= button_to "Ban", ban_admin_user_path(@user), class: "btn btn-small btn-danger", form_class: "inline", data: { turbo_confirm: "Ban this user? They won't be able to log in." } %>
+  <% end %>
+</div>
+
+<h2>Chats</h2>
+<table class="table">
+  <tr><th>Character</th><th>Status</th><th>Affinity</th><th>Messages</th><th>Last</th><th></th></tr>
+  <% @matches.each do |m| %>
+    <tr>
+      <td><%= link_to m.character.name, admin_character_path(m.character) %></td><td><%= m.status %></td><td><%= m.affinity %></td><td><%= m.messages_count %></td>
+      <td class="hint"><%= m.last_message_at ? l(m.last_message_at, format: :short) : "—" %></td>
+      <td><% if m.conversation %><%= link_to "Open (with reason)", admin_conversation_path(m.conversation) %><% end %></td>
+    </tr>
+  <% end %>
+</table>
+
+<h2 style="margin-top:20px">Usage (14 days)</h2>
+<table class="table">
+  <tr><th>Day</th><th>Messages</th><th>Tokens in/out</th><th>Cost</th></tr>
+  <% @usage.each do |u| %>
+    <tr><td><%= u.day %></td><td><%= u.messages_count %></td><td><%= u.prompt_tokens %> / <%= u.completion_tokens %></td><td>$<%= '%.3f' % (u.cost_cents.to_f / 100) %></td></tr>
+  <% end %>
+</table>
+
+<% if @safety_events.any? %>
+  <h2 style="margin-top:20px">Safety events</h2>
+  <table class="table">
+    <tr><th>When</th><th>Kind</th><th>Reviewed</th></tr>
+    <% @safety_events.each do |e| %>
+      <tr><td><%= l(e.created_at, format: :short) %></td><td><%= e.kind %></td><td><%= e.reviewed_at ? "✓" : "pending" %></td></tr>
+    <% end %>
+  </table>
+<% end %>

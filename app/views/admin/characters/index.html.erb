@@ -1,0 +1,32 @@
+<div class="spread">
+  <h1>Characters</h1>
+  <div class="actions">
+    <%= form_with url: generate_admin_characters_path, method: :post, class: "row", data: { turbo_confirm: "Generate characters in the background?" } do |f| %>
+      <%= f.number_field :count, value: 5, min: 1, max: CharacterFactoryJob::MAX_PER_RUN, style: "width:80px" %>
+      <%= f.submit "Generate", class: "btn btn-small" %>
+    <% end %>
+    <%= link_to "New by hand", new_admin_character_path, class: "btn btn-small btn-primary" %>
+  </div>
+</div>
+<p class="row">
+  <%= link_to "all (#{@counts.values.sum})", admin_characters_path, class: "tag #{'plus' unless @status}" %>
+  <% Admin::CharactersController::STATUS_FILTERS.each do |s| %>
+    <%= link_to "#{s} (#{@counts.fetch(s, 0)})", admin_characters_path(status: s), class: "tag #{'plus' if @status == s}" %>
+  <% end %>
+</p>
+<table class="table">
+  <tr><th></th><th>Name</th><th>Status</th><th>Tier</th><th>Pick.</th><th>Matches</th><th>Photos</th><th>Created</th></tr>
+  <% @characters.each do |c| %>
+    <tr>
+      <td><img src="<%= cover_src(c, size: [ 100, 100 ]) %>" alt="" style="width:36px;height:36px;border-radius:50%;object-fit:cover"></td>
+      <td><%= link_to "#{c.name}, #{c.age}", admin_character_path(c) %><div class="hint"><%= c.occupation %> · <%= c.city %></div></td>
+      <td><%= c.status %><%= " ✓" if c.approved? %></td>
+      <td><%= c.tier %></td>
+      <td><%= c.selectivity %></td>
+      <td><%= c.matches_count %></td>
+      <td><%= c.photos.count(&:approved?) %>/<%= c.photos.size %></td>
+      <td class="hint"><%= l(c.created_at, format: :short) %></td>
+    </tr>
+  <% end %>
+</table>
+<%== @pagy.series_nav if @pagy.pages > 1 %>

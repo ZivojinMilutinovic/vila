@@ -1,0 +1,48 @@
+<% content_for :title, "Chats — vila" %>
+<div class="narrow" style="margin: 20px auto; max-width: 640px">
+  <div class="spread">
+    <h1>Chats</h1>
+    <span class="hint"><%= current_user.matches.active.count %>/<%= current_user.plan.max_active_chats %> open</span>
+  </div>
+  <% if @matches.empty? %>
+    <div class="empty card">
+      <h2>No chats yet</h2>
+      <p>Swipe right on someone and see if she swipes back.</p>
+      <%= link_to "Start swiping", swipe_path, class: "btn btn-primary" %>
+    </div>
+  <% else %>
+    <div class="match-list">
+      <% @matches.each do |match| %>
+        <% character = match.character %>
+        <% last = match.conversation&.messages&.story&.last %>
+        <div class="row-wrap">
+          <% if match.conversation && !match.waiting? %>
+            <%= link_to conversation_path(match.conversation), class: "match-row" do %>
+              <img class="avatar" src="<%= cover_src(character, size: [ 200, 200 ]) %>" alt="">
+              <div class="body">
+                <strong><%= character.name %> <%= character_status_tag(character, current_round) %></strong>
+                <span><%= last ? last.body.truncate(70) : "Say hi" %></span>
+              </div>
+              <span class="state">
+                <% if match.read_only? %>read-only<% elsif match.alumni? %>outside the show<% else %><%= time_ago(match.last_message_at) %><% end %>
+              </span>
+            <% end %>
+          <% else %>
+            <div class="match-row">
+              <img class="avatar" src="<%= cover_src(character, size: [ 200, 200 ]) %>" alt="">
+              <div class="body">
+                <strong><%= character.name %></strong>
+                <span>Waiting — you're at your chat limit. Close a chat or <%= link_to "get Plus", plus_path %></span>
+              </div>
+              <span class="state">waiting</span>
+            </div>
+          <% end %>
+          <% if match.conversation %>
+            <%= button_to "Close", conversation_path(match.conversation), method: :delete, class: "btn btn-small", form_class: "inline close-chat",
+                          data: { turbo_confirm: "Close the chat with #{character.name}? It frees a spot for someone waiting." } %>
+          <% end %>
+        </div>
+      <% end %>
+    </div>
+  <% end %>
+</div>

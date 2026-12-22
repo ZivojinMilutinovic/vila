@@ -1,0 +1,23 @@
+<div class="spread">
+  <h1>Rounds</h1>
+  <div class="actions">
+    <%= button_to "Open round now", open_now_admin_rounds_path, class: "btn btn-small", form_class: "inline", disabled: @season.nil?, data: { turbo_confirm: "Open this week's round now? New contestants enter." } %>
+    <%= button_to "Announce bottom 3 now", danger_now_admin_rounds_path, class: "btn btn-small btn-amber", form_class: "inline", disabled: @current.nil?, data: { turbo_confirm: "Announce the bottom three now?" } %>
+    <%= button_to "Run elimination now", eliminate_now_admin_rounds_path, class: "btn btn-small btn-danger", form_class: "inline", disabled: @current.nil?, data: { turbo_confirm: "Eliminate now? This closes the round." } %>
+  </div>
+</div>
+<p class="hint">Cron does this automatically: Monday 00:00 open, Thursday 12:00 bottom three, Sunday 20:00 elimination (Belgrade time). Buttons are for QA or a missed cron.<% if @season.nil? %> <strong>No active season — activate one first.</strong><% end %></p>
+<table class="table">
+  <tr><th>Season</th><th>Round</th><th>Status</th><th>Opens</th><th>Bottom 3</th><th>Elimination</th><th>Eliminations</th></tr>
+  <% @rounds.each do |r| %>
+    <tr>
+      <td><%= r.season.name %></td>
+      <td><%= link_to "Round #{r.number}", admin_round_path(r) %></td>
+      <td><%= r.status %></td>
+      <td><%= l(r.starts_at, format: :short) %></td>
+      <td><%= l(r.danger_at, format: :short) %></td>
+      <td><%= l(r.elimination_at, format: :short) %></td>
+      <td><%= r.eliminations_count %></td>
+    </tr>
+  <% end %>
+</table>

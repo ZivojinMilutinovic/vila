@@ -1,0 +1,16 @@
+<h1>Safety events</h1>
+<p class="hint">Crisis: the character stepped out of role and gave resources — check the chat with a reason if needed. Minor: the account is paused; lift it from the user page if it was a false positive.</p>
+<table class="table">
+  <tr><th>When</th><th>Kind</th><th>User</th><th>Chat</th><th>Reviewed</th><th></th></tr>
+  <% @events.each do |e| %>
+    <tr>
+      <td><%= l(e.created_at, format: :short) %></td>
+      <td><span class="tag <%= e.minor? ? 'danger' : '' %>"><%= e.kind %></span></td>
+      <td><%= link_to e.user.email, admin_user_path(e.user) %> (<%= e.user.status %>)</td>
+      <td><% if e.conversation %><%= link_to "with #{e.conversation.character.name}", admin_conversation_path(e.conversation) %><% end %></td>
+      <td><%= e.reviewed_at ? l(e.reviewed_at, format: :short) : "pending" %></td>
+      <td><% unless e.reviewed_at %><%= button_to "Mark reviewed", review_admin_safety_event_path(e), class: "btn btn-small", form_class: "inline" %><% end %></td>
+    </tr>
+  <% end %>
+  <% if @events.empty? %><tr><td colspan="6" class="hint">Nothing pending.</td></tr><% end %>
+</table>

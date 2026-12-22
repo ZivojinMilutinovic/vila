@@ -1,0 +1,7 @@
+<h1><%= @conversation.user.email %> × <%= @conversation.character.name %></h1>
+<p class="hint">Match <%= @conversation.match.status %> · affinity <%= @conversation.match.affinity %> · <%= @messages.size %> messages<% if @conversation.safety_flagged_at %> · safety flagged <%= l(@conversation.safety_flagged_at, format: :short) %><% end %></p>
+<div class="messages" style="max-width:640px; max-height:none">
+  <% @messages.each do |m| %>
+    <div class="msg from-<%= m.role %> kind-<%= m.kind %>"><span class="body"><%= m.body %></span><time><%= l(m.created_at, format: :short) %><% if m.character? %> · <%= m.model %> · <%= m.prompt_tokens %>/<%= m.completion_tokens %> tok · $<%= '%.4f' % (m.cost_cents.to_f / 100) %><% end %></time></div>
+  <% end %>
+</div>

@@ -1,0 +1,37 @@
+<%# Stilovi su NAMERNO inline i tabelarni: Gmail i Outlook brišu <style> blokove. %>
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+  </head>
+  <body style="margin:0; padding:0; background:#f6f3f9; -webkit-font-smoothing:antialiased;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"
+           style="background:#f6f3f9; padding:28px 12px;">
+      <tr>
+        <td align="center">
+          <table role="presentation" cellpadding="0" cellspacing="0" border="0"
+                 style="width:100%; max-width:560px; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; color:#1a1523;">
+            <tr>
+              <td style="padding:0 4px 16px; font-size:20px; font-weight:800; letter-spacing:-.6px;">
+                vi<span style="color:#ff4f8b;">la</span>
+              </td>
+            </tr>
+            <tr>
+              <td style="background:#ffffff; border:1px solid #e6e0ee; border-radius:14px; padding:28px 26px; font-size:15px; line-height:1.6;">
+                <%= yield %>
+              </td>
+            </tr>
+            <tr>
+              <td style="padding:16px 6px 0; font-size:12px; line-height:1.7; color:#6f6580;">
+                <%= yield :footer %>
+                vila — the weekly show where you chat with AI contestants and vote on who stays.<br>
+                <a href="<%= root_url %>" style="color:#6f6580;"><%= root_url %></a>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>

@@ -1,0 +1,23 @@
+<h1>Dashboard</h1>
+<p class="hint">AI provider: <strong><%= @provider %></strong> · season: <%= @season&.name || "none active" %> · round: <%= @round ? "#{@round.number} (#{@round.status})" : "none live" %></p>
+<div class="stats">
+  <div class="stat"><strong><%= @stats[:signups_today] %></strong><span>signups today (<%= @stats[:users_total] %> total)</span></div>
+  <div class="stat"><strong><%= @stats[:active_today] %></strong><span>people who chatted today</span></div>
+  <div class="stat"><strong><%= @stats[:messages_today] %></strong><span>user messages today</span></div>
+  <div class="stat <%= 'warn' if @stats[:budget_cents].positive? && @stats[:cost_today_cents] >= @stats[:budget_cents] * 0.8 %>"><strong>$<%= '%.2f' % (@stats[:cost_today_cents] / 100) %></strong><span>model cost today<%= @stats[:budget_cents].positive? ? " / $#{'%.2f' % (@stats[:budget_cents] / 100.0)} budget" : "" %></span></div>
+  <div class="stat"><strong><%= @stats[:subscribers] %></strong><span>active Plus</span></div>
+  <div class="stat"><strong><%= @stats[:matches_today] %></strong><span>matches today</span></div>
+  <div class="stat"><strong><%= @stats[:votes_today] %></strong><span>votes today</span></div>
+  <div class="stat"><strong><%= @stats[:contestants] %></strong><span>in the villa</span></div>
+  <div class="stat <%= 'warn' if @stats[:drafts].positive? %>"><strong><%= @stats[:drafts] %></strong><span>drafts to approve</span></div>
+  <div class="stat <%= 'warn' if @stats[:pending_photos].positive? %>"><strong><%= @stats[:pending_photos] %></strong><span>photos to approve</span></div>
+  <div class="stat <%= 'warn' if @stats[:safety_pending].positive? %>"><strong><%= @stats[:safety_pending] %></strong><span>safety events pending</span></div>
+</div>
+<h2 style="margin-top:24px">Last 14 days</h2>
+<table class="table">
+  <tr><th>Day</th><th>User messages</th><th>Cost</th></tr>
+  <% @recent_days.each do |day, messages, cost| %>
+    <tr><td><%= day %></td><td><%= messages %></td><td>$<%= '%.2f' % (cost.to_f / 100) %></td></tr>
+  <% end %>
+  <% if @recent_days.empty? %><tr><td colspan="3" class="hint">No usage yet.</td></tr><% end %>
+</table>

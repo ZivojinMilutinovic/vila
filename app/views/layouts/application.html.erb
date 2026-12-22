@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <% page_title = content_for(:title).presence || "vila — chat with the cast, vote who stays" %>
+    <% page_description = content_for(:description).presence || "A weekly show with AI contestants. Swipe, chat, and vote on who stays in the villa. Every Sunday someone leaves." %>
+    <% canonical = content_for(:canonical).presence || (request.base_url + request.path) %>
+    <title><%= page_title %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="<%= page_description %>">
+    <meta name="theme-color" content="#1b1024">
+    <link rel="canonical" href="<%= canonical %>">
+
+    <meta property="og:title" content="<%= page_title %>">
+    <meta property="og:description" content="<%= page_description %>">
+    <meta property="og:url" content="<%= canonical %>">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="vila">
+    <% if content_for?(:og_image) %>
+      <meta property="og:image" content="<%= content_for(:og_image) %>">
+      <meta name="twitter:card" content="summary_large_image">
+    <% else %>
+      <meta name="twitter:card" content="summary">
+    <% end %>
+
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%# Bez Turbo prefetch-a: unapred učitana strana bi brojala posete i pravila nove swipe kartice usput %>
+    <meta name="turbo-prefetch" content="false">
+    <%= yield :head %>
+    <link rel="icon" href="/icon.png" type="image/png">
+    <%# Font sa našeg servera (fonts.css, font-display: swap) — bez Google Fonts %>
+    <link rel="preload" href="<%= asset_path("inter/inter-latin-400-normal.woff2") %>" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="<%= asset_path("inter/inter-latin-800-normal.woff2") %>" as="font" type="font/woff2" crossorigin>
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body class="<%= content_for(:body_class) %>">
+    <header class="site-header">
+      <div class="container header-inner" data-controller="menu">
+        <%= link_to root_path, class: "logo", aria: { label: "vila home" } do %>vi<span>la</span><% end %>
+        <% if current_round&.live? %>
+          <%= link_to show_path, class: "live-pill" do %><span class="live-dot" aria-hidden="true"></span>live<% end %>
+        <% end %>
+        <button type="button" class="menu-toggle" aria-controls="site-nav" aria-expanded="false" aria-label="Menu"
+                data-menu-target="button" data-action="menu#toggle">
+          <span aria-hidden="true">☰</span><% if logged_in? && unread_matches_count.positive? %><span class="nav-badge"><%= unread_matches_count %></span><% end %>
+        </button>
+        <nav class="site-nav" id="site-nav" data-menu-target="nav">
+          <%= link_to "The show", show_path %>
+          <%= link_to "Cast", cast_path %>
+          <% if logged_in? %>
+            <%= link_to "Swipe", swipe_path %>
+            <%= link_to matches_path, class: "nav-messages" do %>
+              Chats<% if unread_matches_count.positive? %><span class="nav-badge"><%= unread_matches_count %></span><% end %>
+            <% end %>
+            <% if current_user.admin? %>
+              <%= link_to "Admin", admin_root_path %>
+            <% end %>
+            <%= link_to "Account", account_path %>
+            <%= button_to "Log out", logout_path, method: :delete, class: "linklike" %>
+          <% else %>
+            <%= link_to "How it works", how_it_works_path %>
+            <%= link_to "Log in", login_path %>
+            <%= link_to "Join free", signup_path, class: "btn btn-small nav-cta" %>
+          <% end %>
+        </nav>
+      </div>
+    </header>
+
+    <% if flash[:notice] %><div class="flash notice" role="status"><%= flash[:notice] %></div><% end %>
+    <% if flash[:alert] %><div class="flash alert" role="alert"><%= flash[:alert] %></div><% end %>
+    <% if flash[:dev_link] && !Rails.env.production? %>
+      <div class="flash notice">DEV link: <a href="<%= flash[:dev_link] %>"><%= flash[:dev_link] %></a></div>
+    <% end %>
+
+    <%= yield :hero %>
+
+    <main class="container <%= content_for(:main_class) %>">
+      <%= yield %>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <div class="logo">vi<span>la</span></div>
+          <p class="hint">Every contestant is an AI character. Every vote is a real person. Adults only (18+).</p>
+        </div>
+        <div>
+          <%= link_to "How it works", how_it_works_path %>
+          <%= link_to "Plus", plus_path %>
+          <%= link_to "About the AI", about_ai_path %>
+        </div>
+        <div>
+          <%= link_to "Terms", terms_path %>
+          <%= link_to "Privacy", privacy_path %>
+          <a href="mailto:<%= Legal::OPERATOR[:email] %>">Contact</a>
+        </div>
+      </div>
+      <p class="container hint footer-note">© <%= Date.current.year %> vila — beta</p>
+    </footer>
+
+    <%# Potvrde (data-turbo-confirm) idu kroz ovaj prozor umesto kroz window.confirm — app/javascript/confirm_dialog.js %>
+    <dialog id="app-confirm" class="confirm-dialog">
+      <form method="dialog">
+        <p data-confirm-message></p>
+        <div class="confirm-actions">
+          <button value="cancel" class="btn" autofocus>Cancel</button>
+          <button value="ok" class="btn btn-primary" data-confirm-ok>Confirm</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

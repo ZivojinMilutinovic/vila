@@ -1,0 +1,13 @@
+<% content_for :title, "New password — vila" %>
+<div class="narrow" style="margin: 30px auto">
+  <h1>Choose a new password</h1>
+  <div class="card">
+    <%= form_with url: reset_password_path(params[:token]), method: :patch, data: { turbo: false } do |f| %>
+      <div class="field">
+        <%= f.label :password, "New password (8+ characters)" %>
+        <%= f.password_field :password, required: true, minlength: 8, autocomplete: "new-password" %>
+      </div>
+      <%= f.submit "Save password", class: "btn btn-primary" %>
+    <% end %>
+  </div>
+</div>

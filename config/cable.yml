@@ -1,0 +1,15 @@
+# ActionCable nosi Turbo Stream broadcast-e za chat. Odgovor lika šalje SIDEKIQ (drugi proces), pa i u developmentu
+# mora Redis (async adapter radi samo unutar jednog procesa — poruka bi stizala tek posle osvežavanja).
+# Test: test adapter. Produkcija: isti Redis kao Sidekiq, baza 1.
+development:
+  adapter: redis
+  url: <%= ENV.fetch("REDIS_URL") { "redis://localhost:6381/1" } %>
+  channel_prefix: vila_development
+
+test:
+  adapter: test
+
+production:
+  adapter: redis
+  url: <%= ENV.fetch("REDIS_URL") { "redis://localhost:6379/1" } %>
+  channel_prefix: vila_production

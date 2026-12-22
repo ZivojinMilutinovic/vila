@@ -1,0 +1,33 @@
+<% content_for :title, "Welcome — vila" %>
+<div class="narrow" style="margin: 26px auto">
+  <h1>Before you meet the cast</h1>
+  <p class="hint">Five quick questions. The contestants see your answers — it's how they decide whether to swipe back.</p>
+  <%= form_with url: onboarding_path, method: :post, class: "quiz card", data: { turbo: false } do |f| %>
+    <div class="field">
+      <%= label_tag :nickname, "What should they call you?" %>
+      <%= text_field_tag :nickname, current_user.nickname, maxlength: User::NICKNAME_MAX, placeholder: "Your first name or a nickname" %>
+    </div>
+    <% @questions.each do |q| %>
+      <fieldset>
+        <legend><%= q[:text] %></legend>
+        <div class="options">
+          <% q[:options].each do |key, option| %>
+            <label>
+              <%= radio_button_tag "answers[#{q[:key]}]", key, @answers[q[:key]] == key, required: true %>
+              <%= option[:label] %>
+            </label>
+          <% end %>
+        </div>
+      </fieldset>
+    <% end %>
+    <% unless current_user.age_confirmed? %>
+      <div class="field">
+        <label class="check">
+          <%= check_box_tag :adult, "1", false, required: true %>
+          <span>I am 18 or older and I accept the <%= link_to "terms", terms_path, target: "_blank" %> and <%= link_to "privacy policy", privacy_path, target: "_blank" %>. I understand every contestant is an AI character.</span>
+        </label>
+      </div>
+    <% end %>
+    <%= f.submit "Enter the villa", class: "btn btn-primary btn-big", style: "width:100%" %>
+  <% end %>
+</div>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title><%= content_for(:title).presence || "Admin — vila" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <meta name="turbo-prefetch" content="false">
+    <link rel="icon" href="/icon.png" type="image/png">
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+  <body class="admin">
+    <header class="site-header">
+      <div class="container header-inner">
+        <%= link_to admin_root_path, class: "logo" do %>vi<span>la</span> admin<% end %>
+        <nav class="site-nav">
+          <%= link_to "Site", root_path %>
+          <%= link_to "Sidekiq", "/admin/sidekiq", data: { turbo: false } %>
+          <%= button_to "Log out", logout_path, method: :delete, class: "linklike" %>
+        </nav>
+      </div>
+    </header>
+    <main class="container">
+      <% current = controller_name %>
+      <nav class="admin-nav">
+        <%= link_to "Dashboard", admin_root_path, class: ("current" if current == "dashboard") %>
+        <%= link_to "Characters", admin_characters_path, class: ("current" if %w[characters character_photos].include?(current)) %>
+        <%= link_to "Rounds", admin_rounds_path, class: ("current" if current == "rounds") %>
+        <%= link_to "Seasons", admin_seasons_path, class: ("current" if current == "seasons") %>
+        <%= link_to "Users", admin_users_path, class: ("current" if current == "users") %>
+        <%= link_to "Safety", admin_safety_events_path, class: ("current" if current == "safety_events") %>
+        <%= link_to "Audit", admin_audit_logs_path, class: ("current" if current == "audit_logs") %>
+      </nav>
+      <% if flash[:notice] %><div class="flash notice"><%= flash[:notice] %></div><% end %>
+      <% if flash[:alert] %><div class="flash alert"><%= flash[:alert] %></div><% end %>
+      <%= yield %>
+    </main>
+    <dialog id="app-confirm" class="confirm-dialog">
+      <form method="dialog">
+        <p data-confirm-message></p>
+        <div class="confirm-actions">
+          <button value="cancel" class="btn" autofocus>Cancel</button>
+          <button value="ok" class="btn btn-primary" data-confirm-ok>Confirm</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

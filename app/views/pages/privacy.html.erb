@@ -1,0 +1,39 @@
+<% content_for :title, "Privacy — vila" %>
+<div class="prose">
+  <h1>Privacy policy</h1>
+  <p class="hint">Version <%= @doc[:version] %>, effective <%= l(@doc[:effective_on], format: :long) %>. This policy describes what the code actually does; when the code changes, this text changes with it.</p>
+
+  <h2>Who is responsible</h2>
+  <p><%= @operator[:name] %>, <%= @operator[:place] %>, <%= mail_to @operator[:email] %>.</p>
+
+  <h2>What we process and why</h2>
+  <ol>
+    <li><strong>Account</strong> — email, password hash or Google account id, nickname, the time you confirmed you are 18+ and accepted the terms. Needed to run your account (contract).</li>
+    <li><strong>Welcome quiz</strong> — your answers and the tags derived from them. Used to decide matches (contract).</li>
+    <li><strong>Chats</strong> — your messages and the characters' replies, with the model used and token counts. Needed to run the chat and to keep costs under control (contract, legitimate interest). Your messages are sent to the AI provider we use to generate replies; the provider is listed below. We do not use your chats to train models.</li>
+    <li><strong>Swipes, matches and votes</strong> — needed to run the show (contract).</li>
+    <li><strong>Safety events</strong> — if a message indicates a crisis or that a user is under 18, we record the event for human review (legal obligation and legitimate interest).</li>
+    <li><strong>Technical data</strong> — server logs with IP addresses for security, kept briefly; the IP at signup is stored as a signal against abuse.</li>
+    <li><strong>Metrics</strong> — daily counts without any identifier (how many signups, swipes, messages).</li>
+  </ol>
+
+  <h2>Processors</h2>
+  <ul>
+    <li>Hosting: Hetzner (Germany). Files: Cloudflare R2 (EU jurisdiction). Errors: Sentry (EU region), without personal data.</li>
+    <li>AI replies: an OpenAI-compatible API provider configured by the operator (OpenRouter by default). Only the conversation text needed for a reply is sent.</li>
+    <li>Email: Resend.</li>
+  </ul>
+
+  <h2>How long</h2>
+  <ul>
+    <li>Account and chats: until you delete the account. Closed chats (after elimination) are deleted 24 months after the last message.</li>
+    <li>Swipes without a match: 12 months.</li>
+    <li>Reviewed safety events and admin audit logs: 3 years.</li>
+  </ul>
+
+  <h2>Your rights</h2>
+  <p>Access, correction, deletion, portability and objection — write to <%= mail_to @operator[:email] %>. You can delete your account yourself from the account page. You may also complain to your data protection authority.</p>
+
+  <h2>Cookies</h2>
+  <p>One session cookie, strictly necessary. No analytics cookies, no third-party trackers.</p>
+</div>

@@ -1,0 +1,30 @@
+<% content_for :title, "vila Plus" %>
+<h1>Plus</h1>
+<p class="hint">During the beta, Plus is switched on by the team — ask us at <%= mail_to Legal::OPERATOR[:email] %> and mention your account email.</p>
+<div class="plans">
+  <div class="card">
+    <h2><%= @free.name %></h2>
+    <div class="price">€0</div>
+    <ul>
+      <li><%= @free.daily_message_limit %> messages a day</li>
+      <li><%= @free.max_active_chats %> open chats</li>
+      <li>Swipe freely, one vote a day</li>
+      <li>Chats end when she leaves the villa</li>
+    </ul>
+  </div>
+  <div class="card featured">
+    <h2><%= @plus.name %> <span class="tag plus">beta</span></h2>
+    <div class="price">€<%= '%.2f' % @plus.price %><span class="hint"> / month</span></div>
+    <ul>
+      <li><%= @plus.daily_message_limit %> messages a day</li>
+      <li><%= @plus.max_active_chats %> open chats</li>
+      <li>She remembers past conversations</li>
+      <li>Match with the top contestants</li>
+      <li>Second chance after a pass</li>
+      <li>If it got serious, the chat continues after she leaves the villa</li>
+    </ul>
+    <% if logged_in? && current_user.plus? %>
+      <p><strong>You're on Plus.</strong></p>
+    <% end %>
+  </div>
+</div>

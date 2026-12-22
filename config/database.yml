@@ -1,0 +1,25 @@
+# PostgreSQL. Lokalno: docker-compose mapira bazu na 5434 (odvlasnika koristi 5433) — oba projekta
+# mogu da rade istovremeno. Produkcija: DATABASE_URL iz Kamal-a (.kamal/secrets).
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  # For details on connection pooling, see Rails configuration guide
+  # https://guides.rubyonrails.org/configuring.html#database-pooling
+  # Puma niti + 4 ActionCable radnika (chat broadcast) dele isti pool — bez dodatka ponestane konekcija pod opterećenjem
+  max_connections: <%= Integer(ENV.fetch("RAILS_MAX_THREADS") { 5 }) + 4 %>
+  host: <%= ENV.fetch("DB_HOST") { "localhost" } %>
+  port: <%= ENV.fetch("DB_PORT") { 5434 } %>
+  username: <%= ENV.fetch("DB_USER") { "postgres" } %>
+  password: <%= ENV.fetch("DB_PASSWORD") { "dev" } %>
+
+development:
+  <<: *default
+  database: vila_development
+
+test:
+  <<: *default
+  database: vila_test
+
+production:
+  <<: *default
+  url: <%= ENV["DATABASE_URL"] %>

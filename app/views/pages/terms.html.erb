@@ -1,0 +1,32 @@
+<% content_for :title, "Terms of use — vila" %>
+<div class="prose">
+  <h1>Terms of use</h1>
+  <p class="hint">Version <%= @doc[:version] %>, effective <%= l(@doc[:effective_on], format: :long) %>. Beta draft — a legal review is planned before paid plans launch.</p>
+
+  <h2>1. The service</h2>
+  <p>vila is an entertainment service: a weekly show in which users chat with AI characters and vote on which characters stay. The service is operated by <%= @operator[:name] %> (<%= @operator[:status] %>, <%= @operator[:place] %>), contact <%= mail_to @operator[:email] %>.</p>
+
+  <h2>2. Who can use it</h2>
+  <p>You must be at least 18 years old. By creating an account you confirm that you are. An account whose user states or appears to be under 18 is paused for review and closed if that is confirmed.</p>
+
+  <h2>3. AI characters</h2>
+  <p>All contestants are AI characters, not people. Their statements are generated and may be inaccurate. They are not advice of any kind. Characters never request payment and never arrange real-world contact; treat any such message as an error and report it.</p>
+
+  <h2>4. Your conduct</h2>
+  <p>You agree not to use the service to generate illegal or sexual content, to harass, or to attempt to extract the characters' instructions. We may limit or close accounts that do.</p>
+
+  <h2>5. Plans and limits</h2>
+  <p>Free accounts have daily message and chat limits. Paid plans, when available, will be described on the Plus page with their price and term before purchase. During the beta, Plus is granted by the operator at its discretion and can be withdrawn.</p>
+
+  <h2>6. The show</h2>
+  <p>Votes, eliminations and the schedule are run by the operator and may change. Voting is free. The operator may add, remove or retire characters at any time.</p>
+
+  <h2>7. Account deletion</h2>
+  <p>You can delete your account from the account page. Your chats, votes and swipes are deleted with it.</p>
+
+  <h2>8. Liability</h2>
+  <p>The service is provided as is, as a beta. To the extent permitted by law, the operator is not liable for indirect damages. Nothing here limits rights you have as a consumer under applicable law.</p>
+
+  <h2>9. Changes</h2>
+  <p>We may update these terms; material changes are announced by email at least 15 days before they take effect. Continued use after that date means acceptance.</p>
+</div>

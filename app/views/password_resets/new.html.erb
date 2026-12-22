@@ -1,0 +1,13 @@
+<% content_for :title, "Reset password — vila" %>
+<div class="narrow" style="margin: 30px auto">
+  <h1>Reset your password</h1>
+  <div class="card">
+    <%= form_with url: forgot_password_path, method: :post, data: { turbo: false } do |f| %>
+      <div class="field">
+        <%= f.label :email, "Email" %>
+        <%= f.email_field :email, required: true, autocomplete: "email" %>
+      </div>
+      <%= f.submit "Send reset link", class: "btn btn-primary" %>
+    <% end %>
+  </div>
+</div>

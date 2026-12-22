@@ -1,0 +1,49 @@
+# SVI tekstovi koje kontroleri šalju korisniku (flash, greške). View-ovi su na engleskom direktno — ovde je ono
+# što se ponavlja ili što kod bira po ključu (chat.errors.<kod> iz Chat::SendMessage).
+en:
+  auth:
+    logged_in: "Welcome back."
+    logged_out: "You're logged out."
+    login_required: "Log in to continue."
+    restricted: "Your account is paused — see the details below."
+    login_failed: "That email and password don't match. New here? Join free."
+    banned: "This account is closed."
+    email_or_password_invalid: "Enter a valid email and a password of at least 8 characters."
+    age_required: "You need to confirm you're 18 or older and accept the terms."
+    account_exists: "There's already an account with that email — log in."
+    welcome: "Welcome to the villa."
+    google_failed: "Google sign-in didn't work. Try again."
+    google_email_unverified: "Your Google account's email isn't verified."
+    google_unavailable: "Google sign-in isn't set up here yet."
+    reset_sent: "If that email has an account, a reset link is on its way."
+    reset_invalid: "That reset link is invalid or expired. Ask for a new one."
+    password_too_short: "Use at least 8 characters."
+    password_changed: "Password changed. You're logged in."
+  onboarding:
+    incomplete: "Answer all five questions."
+    nickname_required: "Pick a name for the cast to call you."
+    done: "You're in. Meet the cast."
+  swipe:
+    gone: "She's no longer in the villa."
+    invalid: "That didn't work. Try again."
+  chat:
+    closed: "Chat with %{name} closed."
+    errors:
+      blank: "Write something first."
+      too_long: "Keep it under %{max} characters — it's a chat, not a letter."
+      restricted: "Your account is paused."
+      not_ready: "Finish the welcome quiz first."
+      chat_closed: "This chat is closed."
+      character_gone: "She left the villa — this chat is read-only."
+      budget: "The villa is taking a short break — chat reopens at midnight."
+      daily_limit: "You've used today's %{limit} messages. More tomorrow, or get Plus."
+  vote:
+    no_round: "Voting opens with the next round."
+    gone: "She's no longer in the villa."
+    cast: "Your vote is in — %{name} stays, if enough of you agree."
+    already: "You already voted today. One vote a day keeps it fair."
+  account:
+    saved: "Saved."
+    confirm_delete: "Type DELETE to confirm."
+    admin_cannot_delete: "Admin accounts can't be deleted from here."
+    deleted: "Your account and everything in it is gone. Take care."

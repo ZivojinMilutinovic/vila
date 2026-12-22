@@ -1,0 +1,7 @@
+vila — model usage for <%= @day %>
+
+Users who chatted: <%= @totals[:users] %>
+Messages sent by users: <%= @totals[:messages] %>
+Prompt tokens: <%= @totals[:prompt_tokens] %>
+Completion tokens: <%= @totals[:completion_tokens] %>
+Cost: <%= '%.2f' % (@totals[:cost_cents].to_f / 100) %> $ (daily budget: <%= @budget_cents.positive? ? '%.2f $' % (@budget_cents / 100.0) : 'none' %>)

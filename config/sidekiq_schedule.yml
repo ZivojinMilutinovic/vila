@@ -1,0 +1,32 @@
+# Nedeljni ciklus showa. Zona je eksplicitna u cron izrazu (Europe/Belgrade), isto što i config.time_zone.
+# Svaki job je idempotentan: ponovno pokretanje u istom trenutku ne radi ništa dvaput (Rounds::* proveravaju stanje).
+# Opisi su u jednostrukim navodnicima — dvostruki u tekstu (npr. „bottom 3") lome YAML string.
+round_open:
+  cron: '0 0 * * 1 Europe/Belgrade'
+  class: 'RoundOpenJob'
+  queue: low
+  description: 'Ponedeljak 00:00 — otvara rundu nedelje: novi likovi ulaze (incoming -> active, imunitet prve nedelje ako vila nije prazna)'
+
+round_danger:
+  cron: '0 12 * * 4 Europe/Belgrade'
+  class: 'RoundDangerJob'
+  queue: low
+  description: 'Četvrtak 12:00 — objava bottom 3 po glasovima (likovi u opasnosti smeju da mole za glas)'
+
+round_elimination:
+  cron: '0 20 * * 0 Europe/Belgrade'
+  class: 'RoundEliminationJob'
+  queue: low
+  description: 'Nedelja 20:00 — eliminacija najslabijih iz bottom 3 (osim imunih); chat sa eliminisanima postaje read-only ili alumni'
+
+usage_rollup:
+  cron: '15 0 * * * Europe/Belgrade'
+  class: 'UsageRollupJob'
+  queue: low
+  description: 'Dnevni zbir troška modela i izveštaj adminu (ADMIN_EMAIL)'
+
+retention_purge:
+  cron: '45 3 * * * Europe/Belgrade'
+  class: 'RetentionPurgeJob'
+  queue: low
+  description: 'Rokovi čuvanja iz Politike privatnosti (Retention::Purger)'

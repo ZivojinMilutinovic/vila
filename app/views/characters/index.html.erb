@@ -1,0 +1,24 @@
+<% content_for :title, "The cast — vila" %>
+<h1 style="margin-top:22px">The cast</h1>
+<p class="hint">Everyone here is an AI character. Tap a face for the full profile.</p>
+<div class="cast-grid">
+  <% @contestants.each do |c| %>
+    <%= link_to character_path(c), class: "cast-card" do %>
+      <img src="<%= cover_src(c, size: [ 300, 400 ]) %>" alt="<%= c.name %>" loading="lazy">
+      <span class="corner"><%= ai_badge %><%= character_status_tag(c, current_round) %></span>
+      <span class="name"><%= c.name %>, <%= c.age %></span>
+    <% end %>
+  <% end %>
+</div>
+<% if @alumni.any? %>
+  <h2 style="margin-top:30px">Left the villa</h2>
+  <div class="cast-grid">
+    <% @alumni.each do |c| %>
+      <%= link_to character_path(c), class: "cast-card" do %>
+        <img src="<%= cover_src(c, size: [ 300, 400 ]) %>" alt="<%= c.name %>" loading="lazy">
+        <span class="tag eliminated">eliminated</span>
+        <span class="name"><%= c.name %></span>
+      <% end %>
+    <% end %>
+  </div>
+<% end %>

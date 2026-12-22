@@ -1,0 +1,36 @@
+# Development servisi — aplikacija se pokreće lokalno (bin/rails s + bundle exec sidekiq),
+# ovde su samo baza i Redis. Portovi 5434/6381 NAMERNO: odvlasnika drži 5433/6380, pa oba
+# projekta mogu da rade istovremeno na istom Macu.
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_PASSWORD: dev
+    ports:
+      - "5434:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6381:6379"
+    volumes:
+      - redisdata:/data
+
+  # Lokalni SMTP koji SVE hvata i NIŠTA ne pušta napolje (kao u odvlasnika). Sanduče: http://localhost:8026
+  # Pokreće se sa: SMTP_ADDRESS=127.0.0.1 SMTP_PORT=1026 (127.0.0.1, ne localhost — IPv6 zamka na macOS-u).
+  mailpit:
+    image: axllent/mailpit
+    ports:
+      - "127.0.0.1:1026:1025"
+      - "127.0.0.1:8026:8025"
+
+volumes:
+  pgdata:
+  redisdata:

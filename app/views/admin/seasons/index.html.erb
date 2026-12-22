@@ -1,0 +1,18 @@
+<h1>Seasons</h1>
+<div class="card compact" style="margin-bottom:18px">
+  <%= form_with model: [ :admin, @season ], class: "row", data: { turbo: false } do |f| %>
+    <%= f.number_field :number, min: 1, style: "width:90px" %>
+    <%= f.text_field :name, placeholder: "Season name", style: "width:220px" %>
+    <%= f.text_field :language, value: "en", style: "width:70px" %>
+    <%= f.submit "Create season", class: "btn btn-small" %>
+  <% end %>
+</div>
+<table class="table">
+  <tr><th>#</th><th>Name</th><th>Status</th><th>Language</th><th>Rounds</th><th>Since</th><th></th></tr>
+  <% @seasons.each do |s| %>
+    <tr>
+      <td><%= s.number %></td><td><%= s.name %></td><td><%= s.status %></td><td><%= s.language %></td><td><%= s.rounds.size %></td><td><%= s.starts_on %></td>
+      <td><% unless s.active? %><%= button_to "Activate", activate_admin_season_path(s), class: "btn btn-small", form_class: "inline", data: { turbo_confirm: "Activate #{s.name}? The current season will be finished." } %><% end %></td>
+    </tr>
+  <% end %>
+</table>

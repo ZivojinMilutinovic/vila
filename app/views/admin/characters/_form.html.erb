@@ -1,0 +1,24 @@
+<%= form_with model: [ :admin, character ], data: { turbo: false } do |f| %>
+  <% if character.errors.any? %>
+    <div class="flash alert"><%= character.errors.full_messages.join(", ") %></div>
+  <% end %>
+  <div class="grid">
+    <div class="field"><%= f.label :name %><%= f.text_field :name, required: true %></div>
+    <div class="field"><%= f.label :age, "Age (#{Character::AGE_MIN}–#{Character::AGE_MAX})" %><%= f.number_field :age, min: Character::AGE_MIN, max: Character::AGE_MAX, required: true %></div>
+    <div class="field"><%= f.label :city %><%= f.text_field :city %></div>
+    <div class="field"><%= f.label :occupation %><%= f.text_field :occupation %></div>
+    <div class="field"><%= f.label :selectivity, "Selectivity 1–5" %><%= f.number_field :selectivity, min: 1, max: 5 %></div>
+    <div class="field"><%= f.label :tier %><%= f.select :tier, Character.tiers.keys %></div>
+    <div class="field"><%= f.label :model_override, "Model override (optional)" %><%= f.text_field :model_override, placeholder: Ai::Models.standard %></div>
+    <div class="field"><%= f.label :season_id, "Season" %><%= f.select :season_id, Season.order(number: :desc).map { |s| [ s.name, s.id ] }, include_blank: "none" %></div>
+  </div>
+  <div class="field"><%= f.label :tagline %><%= f.text_field :tagline, maxlength: 120 %></div>
+  <div class="field"><%= f.label :bio %><%= f.text_area :bio %></div>
+  <div class="field"><%= label_tag "character_traits", "Traits (comma separated)" %><%= text_field_tag "character[traits]", Array(character.persona["traits"]).join(", ") %></div>
+  <div class="field"><%= label_tag "character_writing_style", "Writing style" %><%= text_field_tag "character[writing_style]", character.persona["writing_style"] %></div>
+  <div class="field"><%= label_tag "character_interests", "Interests — only from: #{Vibe::TAGS.join(', ')}" %><%= text_field_tag "character[interests]", character.interests.join(", ") %></div>
+  <div class="field"><%= label_tag "character_dislikes", "Dislikes (comma separated)" %><%= text_field_tag "character[dislikes]", Array(character.persona["dislikes"]).join(", ") %></div>
+  <div class="field"><%= label_tag "character_red_flags", "Red flags (comma separated)" %><%= text_field_tag "character[red_flags]", character.red_flags.join(", ") %></div>
+  <div class="field"><%= label_tag "character_backstory", "Backstory" %><%= text_area_tag "character[backstory]", character.persona["backstory"] %></div>
+  <%= f.submit (character.new_record? ? "Create draft" : "Save"), class: "btn btn-primary" %>
+<% end %>

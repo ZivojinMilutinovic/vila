@@ -1,0 +1,6 @@
+<h1>Open a chat</h1>
+<p class="hint">Reading someone's chat is logged with your name and the reason (GDPR). <%= @conversation.user.email %> with <%= @conversation.character.name %>.</p>
+<%= form_with url: admin_conversation_path(@conversation), method: :get, class: "card compact", data: { turbo: false } do |f| %>
+  <div class="field"><%= f.label :reason, "Reason" %><%= f.text_field :reason, required: true, placeholder: "e.g. safety event #12 review" %></div>
+  <%= f.submit "Open chat", class: "btn btn-primary" %>
+<% end %>

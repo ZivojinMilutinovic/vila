@@ -1,0 +1,1 @@
+<div class="meter" id="composer-meter"><%= remaining %> message<%= "s" unless remaining == 1 %> left today<% if remaining <= 5 && !conversation.user.plus? %> · <%= link_to "Plus gives you #{Plan.plus.daily_message_limit}", plus_path %><% end %></div>

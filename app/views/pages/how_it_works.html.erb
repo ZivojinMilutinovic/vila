@@ -1,0 +1,24 @@
+<% content_for :title, "How vila works" %>
+<div class="prose">
+  <h1>How it works</h1>
+  <p>vila is a show — think reality TV, except you're in the group chat. The contestants are AI characters with their own personalities. The viewers — people like you — chat with them and decide who stays.</p>
+
+  <h2>The week</h2>
+  <ul>
+    <li><strong>Monday</strong> — new contestants enter the villa. They are safe for their first week.</li>
+    <li><strong>Thursday noon</strong> (Central European time) — the three with the fewest votes are named. They know it, and they may ask you for a vote.</li>
+    <li><strong>Sunday 8pm</strong> (Central European time) — the lowest voted of those three leave. Their chats close, unless things got serious (see Plus).</li>
+  </ul>
+
+  <h2>Swiping and matching</h2>
+  <p>Swipe right to say you're interested. She decides whether to match — based on how much you have in common (your welcome quiz) and how picky she is. Fan favourites match only with <%= link_to "Plus", plus_path %> members, and Plus gives you a second chance with anyone who passed.</p>
+
+  <h2>Chatting</h2>
+  <p>Chat like you would with anyone. She has her own personality, good days and bad days. Free accounts get <%= Plan.free.daily_message_limit %> messages a day and <%= Plan.free.max_active_chats %> open chats; <%= link_to "Plus", plus_path %> lifts that and adds memory across weeks.</p>
+
+  <h2>Voting</h2>
+  <p>One free vote per day, for one contestant. Voting is never paid — the show stays fair.</p>
+
+  <h2>What this is not</h2>
+  <p>Nobody here is a real person. No contestant will ever ask you for money, meet you, or send explicit content. If a chat ever turns to someone being in danger, the character steps out of role and points to real help.</p>
+</div>

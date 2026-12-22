@@ -1,0 +1,3 @@
+<%# Klase su sa prefiksom (from-/kind-): gola vrednost `chat` se sudarala sa kontejnerom `.chat` (nalaz 07.10.2026).
+    Telo je u <span> bez razmaka oko teksta — `white-space: pre-wrap` bi inače pokazao uvlačenje iz šablona. %>
+<div class="msg from-<%= message.role %> kind-<%= message.kind %>" id="<%= dom_id(message) %>"><span class="body"><%= message.body %></span><time datetime="<%= message.created_at.iso8601 %>" data-controller="localtime" data-localtime-style-value="time"><%= message.created_at.strftime("%H:%M") %></time></div>

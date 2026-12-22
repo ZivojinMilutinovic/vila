@@ -1,0 +1,50 @@
+<% content_for :title, "#{@character.name} — admin" %>
+<div class="spread">
+  <h1><%= @character.name %>, <%= @character.age %> <span class="tag"><%= @character.status %></span><% if @character.approved? %><span class="tag immune">approved</span><% end %><% if @round && @character.immune_in?(@round) %><span class="tag immune">immune</span><% end %></h1>
+  <div class="actions">
+    <%= link_to "Edit", edit_admin_character_path(@character), class: "btn btn-small" %>
+    <% if @character.draft? || !@character.approved? %>
+      <%= button_to "Approve profile", approve_admin_character_path(@character), class: "btn btn-small btn-primary", form_class: "inline" %>
+    <% end %>
+    <% if @character.retired? || @character.eliminated? %>
+      <%= button_to "Queue for next round", set_incoming_admin_character_path(@character), class: "btn btn-small", form_class: "inline" %>
+    <% end %>
+    <% if @round && @character.in_show? %>
+      <%= button_to (@character.immune_in?(@round) ? "Remove immunity" : "Grant immunity"), immunity_admin_character_path(@character), class: "btn btn-small", form_class: "inline" %>
+    <% end %>
+    <% unless @character.retired? %>
+      <%= button_to "Retire", retire_admin_character_path(@character), class: "btn btn-small btn-danger", form_class: "inline", data: { turbo_confirm: "Retire #{@character.name}? Open chats become read-only." } %>
+    <% end %>
+  </div>
+</div>
+<p class="hint"><%= @character.occupation %> · <%= @character.city %> · selectivity <%= @character.selectivity %>/5 · tier <%= @character.tier %> · <%= @character.matches_count %> matches · <%= @votes %> votes this round<% if @character.model_override.present? %> · model <%= @character.model_override %><% end %></p>
+<p><em><%= @character.tagline %></em></p>
+<p><%= @character.bio %></p>
+<dl class="persona card compact">
+  <dt>Traits</dt><dd><%= Array(@character.persona["traits"]).join(", ") %></dd>
+  <dt>Writing style</dt><dd><%= @character.persona["writing_style"] %></dd>
+  <dt>Interests (matching)</dt><dd><%= @character.interests.join(", ") %></dd>
+  <dt>Dislikes</dt><dd><%= Array(@character.persona["dislikes"]).join(", ") %></dd>
+  <dt>Red flags</dt><dd><%= @character.red_flags.join(", ") %></dd>
+  <dt>Backstory</dt><dd><%= @character.persona["backstory"] %></dd>
+</dl>
+<h2 style="margin-top:22px">Photos <% if @pending_photos.positive? %><span class="tag danger"><%= @pending_photos %> to approve</span><% end %></h2>
+<p class="hint">Approve only if the person looks unmistakably adult, the image is SFW and it's the same face on every photo.</p>
+<div class="photo-grid">
+  <% @character.photos.each do |photo| %>
+    <figure>
+      <img src="<%= photo_src(photo) %>" alt="">
+      <figcaption>
+        <%= photo.kind %> #<%= photo.position %> · <%= photo.approved? ? "approved" : "pending" %>
+        <div class="actions" style="margin-top:6px">
+          <% if photo.approved? %>
+            <%= button_to "Unapprove", admin_character_photo_path(@character, photo), method: :patch, params: { approve: "0" }, class: "btn btn-small", form_class: "inline" %>
+          <% else %>
+            <%= button_to "Approve", admin_character_photo_path(@character, photo), method: :patch, params: { approve: "1" }, class: "btn btn-small btn-primary", form_class: "inline" %>
+          <% end %>
+          <%= button_to "Delete", admin_character_photo_path(@character, photo), method: :delete, class: "btn btn-small btn-danger", form_class: "inline", data: { turbo_confirm: "Delete this photo?" } %>
+        </div>
+      </figcaption>
+    </figure>
+  <% end %>
+</div>

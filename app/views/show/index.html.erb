@@ -1,0 +1,63 @@
+<% content_for :title, "The board — vila" %>
+<div class="board-head">
+  <div>
+    <h1><%= @season ? @season.name : "The villa" %></h1>
+    <% if @round&.live? %>
+      <p class="hint" style="margin:0">
+        Round <%= @round.number %> ·
+        <% if @round.danger_announced? %>bottom three are named<% else %>bottom three named <%= local_time_tag(@round.danger_at, style: "weekday") %><% end %>
+        · elimination <%= local_time_tag(@round.elimination_at, style: "weekday") %>
+      </p>
+    <% else %>
+      <p class="hint" style="margin:0">Between rounds. The next one opens Monday.</p>
+    <% end %>
+  </div>
+  <% if @round&.live? %>
+    <div class="countdown">
+      <div class="num" data-controller="countdown" data-countdown-to-value="<%= @round.elimination_at.iso8601 %>" data-countdown-done-value="any minute">
+        <%= distance_of_time_in_words(Time.current, @round.elimination_at) %>
+      </div>
+      <p class="hint">until someone leaves</p>
+    </div>
+  <% end %>
+</div>
+
+<% if logged_in? && @round&.live? %>
+  <p class="hint" style="margin-bottom:12px">
+    <% if @my_vote %>You voted for <strong><%= @my_vote.character.name %></strong> today. Come back tomorrow.<% else %>You have one vote today. Keep someone in.<% end %>
+  </p>
+<% end %>
+
+<% if @contestants.empty? %>
+  <div class="empty card"><h2>The villa is empty</h2><p>The cast arrives Monday.</p></div>
+<% else %>
+  <% max = [ @counts.values.max.to_i, 1 ].max %>
+  <div class="board">
+    <% @contestants.each_with_index do |c, i| %>
+      <% votes = @counts.fetch(c.id, 0) %>
+      <div class="board-row <%= 'is-danger' if c.danger? %>">
+        <div class="rank"><%= i + 1 %></div>
+        <img class="avatar" src="<%= cover_src(c, size: [ 200, 200 ]) %>" alt="">
+        <div class="who">
+          <strong><%= link_to c.name, character_path(c) %> <%= character_status_tag(c, @round) %></strong>
+          <div class="bar"><i style="width: <%= (votes * 100.0 / max).round %>%"></i></div>
+        </div>
+        <div class="votes">
+          <strong><%= votes %></strong>
+          <% if logged_in? && @round&.live? && !@my_vote && current_user.can_play? %>
+            <%= button_to "Keep", votes_path, params: { character_id: c.id }, class: "btn btn-small #{'btn-amber' if c.danger?}", form_class: "inline" %>
+          <% elsif !logged_in? && @round&.live? %>
+            <%= link_to "Vote", login_path(return_to: show_path), class: "btn btn-small" %>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+<% end %>
+
+<% if @last_results.present? %>
+  <section class="results">
+    <h2>Last Sunday</h2>
+    <p class="hint">Left the villa: <%= @last_results.map { |r| "#{r.character.name} (#{r.votes_count} votes)" }.join(", ") %>.</p>
+  </section>
+<% end %>

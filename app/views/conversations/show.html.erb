@@ -1,0 +1,42 @@
+<% content_for :title, "#{@character.name} — vila" %>
+<div class="chat" data-controller="chat">
+  <%= turbo_stream_from @conversation %>
+  <div class="chat-head">
+    <%= link_to character_path(@character) do %>
+      <img class="avatar" src="<%= cover_src(@character, size: [ 200, 200 ]) %>" alt="">
+    <% end %>
+    <div>
+      <h1><%= @character.name %> <%= ai_badge %> <%= character_status_tag(@character, current_round) %></h1>
+      <p class="hint"><%= [ @character.occupation, @character.city ].compact_blank.join(" · ") %></p>
+    </div>
+    <span class="hint row" style="margin-left:auto">
+      <%= link_to "All chats", matches_path %>
+      <%= button_to "Close chat", conversation_path(@conversation), method: :delete, class: "btn btn-small", form_class: "inline",
+                    data: { turbo_confirm: "Close the chat with #{@character.name}? It frees a spot for someone waiting." } %>
+    </span>
+  </div>
+
+  <div class="messages" id="messages" data-chat-target="messages" aria-live="polite">
+    <% @messages.each do |message| %>
+      <%= render "messages/message", message: message %>
+    <% end %>
+  </div>
+
+  <%= render "conversations/typing", active: false, name: @character.name %>
+
+  <% if @chat_open %>
+    <%= render "conversations/composer", conversation: @conversation, remaining: @remaining, error: nil %>
+  <% else %>
+    <div class="chat-closed">
+      <% if current_user.restricted? %>
+        Your account is paused. <%= link_to "Details", account_path %>
+      <% elsif @match.waiting? %>
+        You're at your chat limit. <%= link_to "Get Plus", plus_path %>
+      <% elsif @match.read_only? || @character.eliminated? %>
+        <%= @character.name %> left the villa. This chat is read-only.
+      <% else %>
+        This chat is closed.
+      <% end %>
+    </div>
+  <% end %>
+</div>

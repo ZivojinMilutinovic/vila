@@ -1,0 +1,84 @@
+erDiagram
+    users ||--o{ swipes : "swipes"
+    users ||--o{ matches : "matches"
+    users ||--o{ votes : "1/day"
+    users ||--o{ subscriptions : ""
+    users ||--o{ usage_days : "daily usage + cost"
+    users ||--o{ safety_events : ""
+    users ||--o{ audit_logs : "admin"
+    plans ||--o{ subscriptions : ""
+    seasons ||--o{ rounds : "weeks"
+    seasons ||--o{ characters : "cast"
+    rounds ||--o{ votes : ""
+    rounds ||--o{ round_results : ""
+    characters ||--o{ character_photos : "profile/unlockable/story"
+    characters ||--o{ swipes : ""
+    characters ||--o{ matches : ""
+    characters ||--o{ votes : ""
+    characters ||--o{ round_results : ""
+    matches ||--|| conversations : "token in URL"
+    conversations ||--o{ messages : "role user/character/system"
+    conversations ||--o| memories : "summary (Plus)"
+    conversations ||--o{ safety_events : ""
+
+    users {
+        string email
+        string password_digest
+        string google_uid
+        string nickname
+        int role "member/admin"
+        int status "active/restricted/banned"
+        jsonb vibe "tags + answers"
+        int reputation
+        datetime age_confirmed_at
+        datetime onboarded_at
+        string terms_version
+    }
+    characters {
+        string name
+        int age "min 21"
+        jsonb persona "traits, writing_style, interests, dislikes, red_flags, backstory"
+        int selectivity "1-5"
+        int tier "standard/top"
+        int status "draft/incoming/active/danger/eliminated/retired"
+        bigint immune_round_id
+        datetime approved_at
+    }
+    rounds {
+        int number
+        datetime starts_at "Mon 00:00"
+        datetime danger_at "Thu 12:00"
+        datetime elimination_at "Sun 20:00"
+        int status "upcoming/open/danger/closed"
+        int eliminations_count
+    }
+    matches {
+        int status "active/waiting/ended/read_only/alumni"
+        int affinity "0-100"
+        int messages_count
+    }
+    messages {
+        int role
+        int kind "chat/opener/safety/notice"
+        text body
+        string provider
+        string model
+        int prompt_tokens
+        int completion_tokens
+        decimal cost_cents
+    }
+    usage_days {
+        date day
+        int messages_count
+        bigint prompt_tokens
+        bigint completion_tokens
+        decimal cost_cents
+    }
+    plans {
+        string key "free/plus"
+        int daily_message_limit
+        int max_active_chats
+        bool memory
+        bool top_tier_access
+        bool alumni_access
+    }

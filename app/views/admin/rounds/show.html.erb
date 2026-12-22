@@ -1,0 +1,19 @@
+<h1>Round <%= @round.number %> <span class="tag"><%= @round.status %></span></h1>
+<p class="hint"><%= @round.season.name %> · opens <%= l(@round.starts_at, format: :short) %> · bottom 3 <%= l(@round.danger_at, format: :short) %> · elimination <%= l(@round.elimination_at, format: :short) %></p>
+<% if @round.closed? %>
+  <h2>Results</h2>
+  <table class="table">
+    <tr><th>Contestant</th><th>Votes</th><th>Outcome</th></tr>
+    <% @results.each do |r| %>
+      <tr><td><%= link_to r.character.name, admin_character_path(r.character) %></td><td><%= r.votes_count %></td><td><%= r.outcome %></td></tr>
+    <% end %>
+  </table>
+<% else %>
+  <h2>Standings now</h2>
+  <table class="table">
+    <tr><th>Contestant</th><th>Votes</th><th>Status</th></tr>
+    <% @contestants.each do |c| %>
+      <tr><td><%= link_to c.name, admin_character_path(c) %></td><td><%= @counts.fetch(c.id, 0) %></td><td><%= c.status %><%= " · immune" if c.immune_in?(@round) %></td></tr>
+    <% end %>
+  </table>
+<% end %>

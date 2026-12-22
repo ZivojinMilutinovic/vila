@@ -1,0 +1,25 @@
+<% content_for :title, "Log in — vila" %>
+<div class="narrow" style="margin: 30px auto">
+  <h1>Log in</h1>
+  <div class="card stack">
+    <%= form_with url: login_path, method: :post, data: { turbo: false } do |f| %>
+      <%= hidden_field_tag :return_to, @return_to if @return_to %>
+      <div class="field">
+        <%= f.label :email, "Email" %>
+        <%= f.email_field :email, required: true, autocomplete: "email", autofocus: true %>
+      </div>
+      <div class="field">
+        <%= f.label :password, "Password" %>
+        <%= f.password_field :password, required: true, autocomplete: "current-password" %>
+      </div>
+      <%= f.submit "Log in", class: "btn btn-primary", style: "width:100%" %>
+    <% end %>
+    <% if google_oauth_configured? %>
+      <%= button_to "Continue with Google", google_auth_path(return_to: @return_to), class: "btn", style: "width:100%", data: { turbo: false } %>
+    <% end %>
+    <p class="hint" style="margin:0">
+      <%= link_to "Forgot your password?", forgot_password_path %> ·
+      New here? <%= link_to "Join free", signup_path(return_to: @return_to) %>
+    </p>
+  </div>
+</div>

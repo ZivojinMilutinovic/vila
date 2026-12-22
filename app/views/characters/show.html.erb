@@ -1,0 +1,43 @@
+<% content_for :title, "#{@character.name}, #{@character.age} — vila" %>
+<% content_for :description, "#{@character.name}, #{@character.age}, #{@character.occupation}. #{@character.tagline}" %>
+<% cover = @character.cover_photo %>
+<% content_for :og_image, request.base_url + photo_src(cover) if cover %>
+<div class="profile">
+  <div class="gallery">
+    <% photos = @character.public_photos %>
+    <% if photos.any? %>
+      <% photos.each do |photo| %>
+        <img src="<%= photo_src(photo) %>" alt="<%= @character.name %> — <%= photo.caption %>">
+      <% end %>
+    <% else %>
+      <img src="<%= ApplicationHelper::PLACEHOLDER_SVG %>" alt="">
+    <% end %>
+  </div>
+  <div class="stack">
+    <div>
+      <div class="row"><%= ai_badge %><%= character_status_tag(@character, @round) %><% if @character.top? %><span class="tag top">fan favourite</span><% end %></div>
+      <h1 style="margin-top:8px"><%= @character.name %>, <%= @character.age %></h1>
+      <p class="hint"><%= [ @character.occupation, @character.city ].compact_blank.join(" · ") %></p>
+    </div>
+    <p><%= @character.bio %></p>
+    <% if @character.interests.any? %>
+      <div class="interest-list"><% @character.interests.each do |t| %><span class="tag"><%= t %></span><% end %></div>
+    <% end %>
+    <% if @round&.live? && @character.in_show? %>
+      <p class="hint"><strong><%= @votes %></strong> vote<%= "s" unless @votes == 1 %> this week · <%= link_to "see the board", show_path %></p>
+    <% end %>
+    <div class="row">
+      <% if @match&.conversation && !@match.waiting? %>
+        <%= link_to "Open chat", conversation_path(@match.conversation), class: "btn btn-primary" %>
+      <% elsif logged_in? && @character.chattable? && !@swiped %>
+        <%= link_to "Meet her on the deck", swipe_path, class: "btn btn-primary" %>
+      <% elsif !logged_in? %>
+        <%= link_to "Join to chat", signup_path(return_to: character_path(@character)), class: "btn btn-primary" %>
+      <% end %>
+      <% if @round&.live? && @character.in_show? && logged_in? && current_user.can_play? && !Vote.today_for(current_user) %>
+        <%= button_to "Keep #{@character.name} in", votes_path, params: { character_id: @character.id }, class: "btn #{'btn-amber' if @character.danger?}", form_class: "inline" %>
+      <% end %>
+    </div>
+    <p class="hint"><%= @character.name %> is an AI character. <%= link_to "About the AI", about_ai_path %></p>
+  </div>
+</div>

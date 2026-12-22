@@ -1,0 +1,79 @@
+<% content_for :title, "Swipe — vila" %>
+<div class="deck" data-controller="swipe">
+  <% if @result %>
+    <% if @result["kind"] == "match" %>
+      <div class="result match">
+        <h2>It's a match 🎉</h2>
+        <p><%= @result["name"] %> swiped back. She's typing already.</p>
+        <%= link_to "Open the chat", conversation_path(@result["token"]), class: "btn btn-primary" %>
+      </div>
+    <% elsif @result["kind"] == "waiting" %>
+      <div class="result waiting">
+        <h2><%= @result["name"] %> swiped back</h2>
+        <p>But you're at <%= current_user.plan.max_active_chats %> open chats. <%= link_to "Close one", matches_path %>, or get <%= link_to "Plus", plus_path %> and talk to everyone — she'll open up the moment a spot frees.</p>
+        <%= link_to "See your chats", matches_path, class: "btn" %>
+      </div>
+    <% elsif @result["kind"] == "locked" %>
+      <div class="result waiting">
+        <h2><%= @result["name"] %> is a fan favourite</h2>
+        <p>Plus members can match with the top contestants. <%= link_to "See Plus", plus_path %> — she'll come back to your deck once you're in.</p>
+      </div>
+    <% elsif @result["kind"] == "passed" %>
+      <div class="result passed">
+        <h2>Not this time</h2>
+        <p><%= @result["name"] %> didn't swipe back. Her loss.</p>
+      </div>
+    <% end %>
+  <% end %>
+
+  <% if @character %>
+    <% photos = @character.public_photos %>
+    <article class="swipe-card" data-controller="gallery">
+      <div class="dots">
+        <% photos.each_with_index do |_p, i| %><span data-gallery-target="dot" class="<%= 'is-active' if i.zero? %>"></span><% end %>
+      </div>
+      <div class="corner"><%= ai_badge %><%= character_status_tag(@character, current_round) %><% if @character.top? %><span class="tag top"><%= current_user.plan.top_tier_access ? "fan favourite" : "fan favourite · Plus" %></span><% end %></div>
+      <% if photos.any? %>
+        <% photos.each_with_index do |photo, i| %>
+          <div class="photo" data-gallery-target="photo" <%= "hidden" unless i.zero? %>>
+            <img src="<%= photo_src(photo) %>" alt="<%= @character.name %> — <%= photo.caption %>" <%= "loading=lazy" unless i.zero? %>>
+          </div>
+        <% end %>
+        <button type="button" class="tap left" aria-label="Previous photo" data-action="gallery#prev"></button>
+        <button type="button" class="tap right" aria-label="Next photo" data-action="gallery#next"></button>
+      <% else %>
+        <div class="photo"><img src="<%= ApplicationHelper::PLACEHOLDER_SVG %>" alt=""></div>
+      <% end %>
+      <div class="overlay">
+        <h2><%= @character.name %>, <%= @character.age %></h2>
+        <p><%= [ @character.occupation, @character.city ].compact_blank.join(" · ") %></p>
+        <p><%= @character.tagline %></p>
+      </div>
+    </article>
+
+    <div class="swipe-actions">
+      <%= button_to "Pass", swipes_path, params: { character_id: @character.id, direction: "pass" }, class: "btn", form_class: "inline", data: { swipe_target: "pass" } %>
+      <%= button_to "Like", swipes_path, params: { character_id: @character.id, direction: "like" }, class: "btn btn-primary", form_class: "inline", data: { swipe_target: "like" } %>
+    </div>
+    <div class="swipe-meta hint">
+      <span><%= link_to "Full profile", character_path(@character) %></span>
+      <span>← pass · like →</span>
+    </div>
+    <% if @character.interests.any? %>
+      <div class="interest-list">
+        <% @character.interests.each do |tag| %>
+          <span class="tag <%= 'plus' if current_user.vibe_tags.include?(tag) %>"><%= tag %></span>
+        <% end %>
+      </div>
+    <% end %>
+  <% else %>
+    <div class="empty card">
+      <h2>You've met everyone in the villa</h2>
+      <p>New contestants enter every Monday. Until then — your chats and the vote are waiting.</p>
+      <div class="row" style="justify-content:center">
+        <%= link_to "Your chats", matches_path, class: "btn btn-primary" %>
+        <%= link_to "The board", show_path, class: "btn" %>
+      </div>
+    </div>
+  <% end %>
+</div>

@@ -1,0 +1,29 @@
+<% content_for :title, "Join vila" %>
+<div class="narrow" style="margin: 30px auto">
+  <h1>Join the show</h1>
+  <p class="hint">Free. One account, one vote a day, <%= Plan.free.daily_message_limit %> messages a day.</p>
+  <div class="card stack">
+    <%= form_with url: signup_path, method: :post, data: { turbo: false } do |f| %>
+      <%= hidden_field_tag :return_to, @return_to if @return_to %>
+      <div class="field">
+        <%= f.label :email, "Email" %>
+        <%= f.email_field :email, required: true, autocomplete: "email", autofocus: true %>
+      </div>
+      <div class="field">
+        <%= f.label :password, "Password (8+ characters)" %>
+        <%= f.password_field :password, required: true, minlength: 8, autocomplete: "new-password" %>
+      </div>
+      <div class="field">
+        <label class="check">
+          <%= check_box_tag :adult, "1", false, required: true %>
+          <span>I am 18 or older and I accept the <%= link_to "terms", terms_path, target: "_blank" %> and <%= link_to "privacy policy", privacy_path, target: "_blank" %>. I understand every contestant is an AI character.</span>
+        </label>
+      </div>
+      <%= f.submit "Create account", class: "btn btn-primary", style: "width:100%" %>
+    <% end %>
+    <% if google_oauth_configured? %>
+      <%= button_to "Continue with Google", google_auth_path(return_to: @return_to), class: "btn", style: "width:100%", data: { turbo: false } %>
+    <% end %>
+    <p class="hint" style="margin:0">Already have an account? <%= link_to "Log in", login_path(return_to: @return_to) %></p>
+  </div>
+</div>

@@ -1,0 +1,56 @@
+<% content_for :hero do %>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <h1>Chat with the cast.<br>Vote who stays.</h1>
+        <p class="lead">A weekly show with AI contestants. Swipe to match, chat as long as you like, and every Sunday the villa loses someone — the viewers decide.</p>
+        <div class="hero-actions">
+          <% if logged_in? %>
+            <%= link_to "Start swiping", swipe_path, class: "btn btn-primary btn-big" %>
+            <%= link_to "This week's board", show_path, class: "btn btn-big" %>
+          <% else %>
+            <%= link_to "Join free", signup_path, class: "btn btn-primary btn-big" %>
+            <%= link_to "See who's in the villa", show_path, class: "btn btn-big" %>
+          <% end %>
+        </div>
+        <p class="hint" style="margin-top:14px">Every contestant is an AI character. Adults only, 18+.</p>
+      </div>
+      <div class="cast-strip" aria-label="Some of this week's contestants">
+        <% @contestants.first(4).each do |c| %>
+          <%= link_to character_path(c), class: "mini" do %>
+            <img src="<%= cover_src(c, size: [ 300, 400 ]) %>" alt="<%= c.name %>" loading="lazy">
+            <span><%= c.name %>, <%= c.age %></span>
+          <% end %>
+        <% end %>
+        <% (4 - [@contestants.size, 4].min).times do %>
+          <div class="mini"><img src="<%= ApplicationHelper::PLACEHOLDER_SVG %>" alt=""></div>
+        <% end %>
+      </div>
+    </div>
+  </section>
+<% end %>
+
+<section class="how">
+  <div class="card">
+    <h3>Swipe</h3>
+    <p>Not everyone swipes back. The more popular she is, the pickier she gets.</p>
+  </div>
+  <div class="card">
+    <h3>Chat</h3>
+    <p>Real conversations, her own personality, her own flaws. Free accounts get <%= Plan.free.daily_message_limit %> messages a day.</p>
+  </div>
+  <div class="card">
+    <h3>Vote</h3>
+    <p>One free vote a day to keep your favourite. Thursday the bottom three are named. Sunday evening, someone leaves.</p>
+  </div>
+</section>
+
+<% if @round&.live? %>
+  <section class="card spread">
+    <div>
+      <strong>Round <%= @round.number %> is live</strong>
+      <div class="hint"><%= @round.danger_announced? ? "Bottom three are out. Elimination" : "Elimination" %> <%= local_time_tag(@round.elimination_at, style: "weekday") %></div>
+    </div>
+    <%= link_to "Open the board", show_path, class: "btn" %>
+  </section>
+<% end %>

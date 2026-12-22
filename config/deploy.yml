@@ -1,0 +1,104 @@
+# Kamal 2 — jedan Hetzner server (web + sidekiq + Postgres + Redis), isti obrazac kao odvlasnika.
+# Tajne i IP dolaze iz .env.production kroz bin/kamal (Kamal sam ne čita .env fajlove).
+# Sve komande: DEPLOY.md.
+service: vila
+image: <%= ENV.fetch("KAMAL_REGISTRY_USERNAME") %>/vila
+
+servers:
+  web:
+    hosts:
+      - <%= ENV.fetch("KAMAL_SERVER_IP") %>
+  job:
+    hosts:
+      - <%= ENV.fetch("KAMAL_SERVER_IP") %>
+    cmd: bundle exec sidekiq
+    env:
+      clear:
+        RAILS_MAX_THREADS: "5"
+
+proxy:
+  ssl: true
+  hosts:
+    - <%= ENV.fetch("APP_HOST", "vila.example") %>
+    - www.<%= ENV.fetch("APP_HOST", "vila.example") %>
+  app_port: 80            # Thruster u kontejneru sluša na 80 (Dockerfile: CMD ./bin/thrust)
+  healthcheck:
+    path: /up
+    interval: 3
+    timeout: 30
+
+registry:
+  username: <%= ENV.fetch("KAMAL_REGISTRY_USERNAME") %>
+  password:
+    - KAMAL_REGISTRY_PASSWORD
+
+env:
+  clear:
+    APP_HOST: <%= ENV.fetch("APP_HOST", "vila.example") %>
+    MAIL_FROM: "vila <no-reply@<%= ENV.fetch("APP_HOST", "vila.example") %>>"
+    SMTP_ADDRESS: smtp.resend.com
+    SMTP_PORT: "465"
+    SMTP_USER_NAME: resend
+    REDIS_URL: redis://vila-redis:6379/0
+    R2_ACCOUNT_ID: <%= ENV.fetch("R2_ACCOUNT_ID", "") %>
+    R2_JURISDICTION: "<%= ENV.fetch("R2_JURISDICTION", "eu") %>"
+    R2_BUCKET: <%= ENV.fetch("R2_BUCKET", "vila-prod") %>
+    AI_API_BASE: <%= ENV.fetch("AI_API_BASE", "https://openrouter.ai/api/v1") %>
+    AI_MODEL_STANDARD: <%= ENV.fetch("AI_MODEL_STANDARD", "openai/gpt-4o-mini") %>
+    AI_MODEL_TOP: <%= ENV.fetch("AI_MODEL_TOP", "anthropic/claude-haiku-5.5") %>
+    AI_DAILY_BUDGET_CENTS: "<%= ENV.fetch("AI_DAILY_BUDGET_CENTS", "2000") %>"
+    IMAGE_API_BASE: <%= ENV.fetch("IMAGE_API_BASE", "https://fal.run") %>
+    WEB_CONCURRENCY: "2"
+    RAILS_MAX_THREADS: "3"
+    RAILS_LOG_LEVEL: info
+    SENTRY_RELEASE: <%= `git rev-parse --short HEAD 2>/dev/null`.strip %>
+  secret:
+    - SECRET_KEY_BASE
+    - DATABASE_URL
+    - AI_API_KEY
+    - IMAGE_API_KEY
+    - SMTP_PASSWORD
+    - R2_ACCESS_KEY_ID
+    - R2_SECRET_ACCESS_KEY
+    - GOOGLE_CLIENT_ID
+    - GOOGLE_CLIENT_SECRET
+    - SENTRY_DSN
+    - ADMIN_EMAIL
+    - ADMIN_PASSWORD
+
+aliases:
+  console: app exec --interactive --reuse "bin/rails console"
+  shell: app exec --interactive --reuse "bash"
+  logs: app logs -f
+  dbc: app exec --interactive --reuse "bin/rails dbconsole"
+
+asset_path: /rails/public/assets
+
+# CPX (x86) server kao kod odvlasnika (slika se na Macu gradi kroz emulaciju). Arm server (CAX) = arm64.
+builder:
+  arch: amd64
+
+logging:
+  driver: json-file
+  options:
+    max-size: 20m
+    max-file: "5"
+
+accessories:
+  db:
+    image: postgres:16-alpine
+    host: <%= ENV.fetch("KAMAL_SERVER_IP") %>
+    env:
+      clear:
+        POSTGRES_USER: vila
+        POSTGRES_DB: vila_production
+      secret:
+        - POSTGRES_PASSWORD
+    directories:
+      - data:/var/lib/postgresql/data
+  redis:
+    image: redis:7-alpine
+    host: <%= ENV.fetch("KAMAL_SERVER_IP") %>
+    cmd: redis-server --appendonly yes --maxmemory 256mb --maxmemory-policy noeviction
+    directories:
+      - data:/data

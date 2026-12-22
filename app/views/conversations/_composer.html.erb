@@ -1,0 +1,10 @@
+<div class="composer" id="composer">
+  <%= render "conversations/composer_error", error: error %>
+  <%= form_with url: conversation_messages_path(conversation), method: :post, data: { action: "turbo:submit-end->chat#sent" } do |f| %>
+    <%= f.text_area :body, placeholder: "Message #{conversation.character.name}…", maxlength: Message::MAX_LENGTH, rows: 1,
+                    required: true, autofocus: true, aria: { label: "Message" },
+                    data: { chat_target: "input", action: "keydown->chat#keydown" } %>
+    <%= f.submit "Send", class: "btn btn-primary" %>
+  <% end %>
+  <%= render "conversations/composer_meter", conversation: conversation, remaining: remaining %>
+</div>
