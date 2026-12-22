@@ -11,7 +11,7 @@ Kad se stavka završi: ⬜ → ✅ + datum, detalji u STANJE. Nova ideja ide u f
 
 | # | Stavka | Trud | Status |
 |---|---|---|---|
-| 0.1 | Prvi `bundle install` + `db:setup` + `rspec` na Macu; ispravke dok sve ne bude zeleno | S | 🔄 |
+| 0.1 | Prvi `bundle install` + `db:setup` + `rspec` na Macu; ispravke dok sve ne bude zeleno | S | ✅ 22.12.2026 |
 | 0.2 | Ručni QA M1–M15 po QA-VODIC; nalazi → ispravke + specovi | M | ⬜ |
 | 0.3 | Pravi LLM provajder (OpenRouter ključ, 2 modela), M16; podešavanje prompta po 5–10 razgovora | S | ⬜ |
 | 0.4 | 30 likova: pravi generator slika kao `Images::Generators::<Fal/Replicate>` (referentni model, isto lice), ručno odobravanje | M | ⬜ |
@@ -19,7 +19,7 @@ Kad se stavka završi: ⬜ → ✅ + datum, detalji u STANJE. Nova ideja ide u f
 | 0.5a | Paginacija chata (sad poslednjih 300 poruka) i N+1 u admin listama | S | ⬜ |
 | 0.6 | Notifikacije: web push (match, odgovor lika, „tvoja favoritkinja je u bottom 3", sat pre eliminacije) | M | ⬜ |
 | 0.7 | Deljive kartice (odbijanje, match, rezultat eliminacije) kao OG slike za TikTok/IG | M | ⬜ |
-| 0.8 | Git repo, GitHub, CI zelen, Hetzner deploy (kopija koraka iz odvlasnika DEPLOY.md), domen za betu | M | ⬜ |
+| 0.8 | Git repo, GitHub, CI zelen, Hetzner deploy (kopija koraka iz odvlasnika DEPLOY.md), domen za betu | M | 🔄 git ✅ 22.12.2026 |
 | 0.9 | 🧭 TikTok test formata (20 klipova, 3 nedelje): go = klip > 100k i komentari biraju strane | — | ⬜ |
 
 **Uslov za izlaz:** beta korisnici mogu ceo ciklus (swipe → chat → glasanje → eliminacija) bez učešća admina; D7 > 15 %,

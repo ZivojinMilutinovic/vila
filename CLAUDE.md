@@ -5,9 +5,9 @@ glasovima ispadaju. Radno ime **vila** (brend se bira kasnije; ime u kodu ostaje
 UI SAMO na engleskom (odluka osnivača 07.10.2026). Solo osnivač + AI asistent kao CTO. Kod na engleskom,
 komentari i dokumentacija na srpskom. Kostur, proces i pravila preuzeti iz projekta `odvlasnika`.
 
-**Status:** 🔄 **MVP u izgradnji (07.10.2026)** — prvi `bundle exec rspec` na Macu osnivača: 100 primera, 19 palo; svih 19
-ispravljeno iste večeri (STANJE-PROJEKTA.md, blok „PRVI RSPEC PROLAZ"), čeka drugi prolaz. Sandbox nema pristup
-rubygems-u — specove pušta osnivač. Dalje: ROADMAP.md.
+**Status:** 🔄 **MVP u izgradnji, aktiviran 22.12.2026** — drugi `bundle exec rspec` zelen (101 primer, posle ispravki 19
+padova iz oktobra); git repo napravljen, privatni GitHub repo `vila` u toku. Sandbox nema pristup rubygems-u — specove
+pušta osnivač. Sledeće: TikTok test formata (ROADMAP 0.9), plan u dokumentu „Vila — gde smo i šta dalje". Dalje: ROADMAP.md.
 
 **PRAVILO PROCESA (preuzeto iz odvlasnika):** svaki novi feature u ISTOJ sesiji dobija: (1) RSpec test, (2) red u
 TEST-PLAN.md, (3) korak u QA-VODIC.md. Bez izuzetka.

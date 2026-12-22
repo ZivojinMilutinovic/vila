@@ -1,7 +1,9 @@
 # STANJE PROJEKTA — vila
 
 **Šta je ovo.** Živi dokument za povratak u projekat (za tebe, saradnika ili AI asistenta). Ažurira se na kraju svake
-sesije. Poslednje ažuriranje: **09.12.2026 — PREGLED POSLE PAUZE (v. blok ispod); plan nastavka je u dokumentu
+sesije. Poslednje ažuriranje: **22.12.2026 — PROJEKAT AKTIVIRAN: top model zamenjen (Claude Haiku 5.5), drugi rspec
+zelen (101 primer), git repo napravljen; GitHub push čeka da repo `vila` postoji na github.com.**
+Pre toga: **09.12.2026 — PREGLED POSLE PAUZE (v. blok ispod); plan nastavka je u dokumentu
 „Vila — gde smo i šta dalje" (https://claude.ai/artifact/FrmSLtd2VjcCFLo46E45Qd).**
 Pre toga: **07.10.2026 (veče) — PRVI RSPEC PROLAZ: 19 od 100 palo, svih 19 ispravljeno (v. blok
 „PRVI RSPEC PROLAZ" ispod) + ručno otvorena runda živi po svom rasporedu (A49).**
@@ -107,6 +109,8 @@ poruka za sad; ROADMAP); brisanje naloga smanjuje današnji zbir troška (zanema
 
 ## PREGLED POSLE PAUZE 09.12.2026
 
+- 22.12.2026: drugi rspec zelen (101 primer, 0 palih); `git init` + prvi commit (autor kao u odvlasnika); remote
+  `origin` = github.com/ZivojinMilutinovic/vila — prvi push je odbijen dok repo ne postoji na GitHub-u.
 - Od 07.10.2026 nijedan fajl nije menjan. Drugi `bundle exec rspec` (posle ispravki 19 padova) NIJE pušten —
   `log/test.log` je iz prvog prolaza. Očekivano: 101 primer, 0 palih.
 - Folder NIJE git repo (nema `.git`, nema rezervne kopije) → prvo `git init` + privatni GitHub repo.
@@ -157,8 +161,8 @@ runde (admin dugmad i dalje odmah). Runda kojoj je eliminacija prošla, a job pa
 
 ## ⚠ Otvoreno / rizici
 
-- **Prvi `bundle exec rspec` (07.10.2026 uveče): 81/100 zeleno, 19 palo — svi uzroci ispravljeni (blok iznad); čeka se
-  drugi prolaz** (sandbox nema rubygems, specove pušta osnivač). Posle zelenog prolaza: A* → ✅.
+- ✅ Drugi `bundle exec rspec` 22.12.2026: zelen (101 primer, 0 palih); A1–A49 u TEST-PLAN-u → ✅. Prvi prolaz
+  (07.10.2026) je imao 19 padova — uzroci u bloku „PRVI RSPEC PROLAZ".
 - `db/schema.rb` je napisan ručno — `bin/rails db:migrate` ga regeneriše; commitovati regenerisan.
 - Google prijava nije pokrivena specom (treba `stub_google` iz odvlasnika kad se uključe ključevi).
 - Reputacija korisnika (`users.reputation`) postoji u modelu, ali je ništa još ne menja (lik koji „prekida" zbog
